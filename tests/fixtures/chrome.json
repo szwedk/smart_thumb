@@ -1,0 +1,60 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.google.Chrome",
+    "name": "Chrome"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "partial AX tree, but you just dragged",
+      "expect": "copy",
+      "expectRule": "R4",
+      "why": "Chromium often reports no selection length; the gesture carries it",
+      "ax": {
+        "ok": true,
+        "role": "AXWebArea",
+        "editable": false,
+        "selectionLength": null
+      },
+      "gestures": {
+        "sinceSelectionMs": 900,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "dragged, then clicked somewhere else",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "the click deselected, so the stale gesture must not win",
+      "ax": {
+        "ok": true,
+        "role": "AXWebArea",
+        "editable": false,
+        "selectionLength": null
+      },
+      "gestures": {
+        "sinceSelectionMs": 1500,
+        "selectionKind": "drag",
+        "clickAfterSelection": true,
+        "sinceClickMs": 200
+      }
+    },
+    {
+      "name": "typing in a web form",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextField",
+        "editable": true,
+        "selectionLength": 0
+      },
+      "gestures": {
+        "sinceTypingMs": 300
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.apple.iWork.Numbers",
+    "name": "Numbers"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "one cell selected",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "a spreadsheet ALWAYS has a selected cell, so R3 must defer rather than read that as a copy signal",
+      "ax": {
+        "ok": true,
+        "role": "AXTable",
+        "editable": false,
+        "selectionLength": 6,
+        "selectedCellCount": 1
+      }
+    },
+    {
+      "name": "a range of cells dragged out",
+      "expect": "copy",
+      "expectRule": "R3",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTable",
+        "editable": false,
+        "selectionLength": 20,
+        "selectedCellCount": 6
+      },
+      "gestures": {
+        "sinceSelectionMs": 400,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "editing inside a cell",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextField",
+        "editable": true,
+        "selectionLength": 0,
+        "selectedCellCount": 1
+      }
+    }
+  ]
+}

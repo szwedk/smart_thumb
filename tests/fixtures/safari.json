@@ -1,0 +1,51 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.apple.Safari",
+    "name": "Safari"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "a paragraph is selected on a page",
+      "expect": "copy",
+      "expectRule": "R3",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXWebArea",
+        "editable": false,
+        "selectionLength": 25
+      },
+      "gestures": {
+        "sinceSelectionMs": 500,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "caret in the address bar",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextField",
+        "editable": true,
+        "selectionLength": 0
+      }
+    },
+    {
+      "name": "plain page, nothing selected, no recent gesture",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "AXWebArea is never editable, so R5 must not fire here -- the probe decides",
+      "ax": {
+        "ok": true,
+        "role": "AXWebArea",
+        "editable": false,
+        "selectionLength": 0
+      }
+    }
+  ]
+}

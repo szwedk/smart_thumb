@@ -1,0 +1,38 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.apple.finder",
+    "name": "Finder"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "a file is selected",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "selecting a file IS a plain click, so no selection gesture is recorded and AX reports no text -- this is exactly the case the probe exists for",
+      "ax": {
+        "ok": true,
+        "role": "AXOutline",
+        "editable": false,
+        "selectionLength": null
+      },
+      "gestures": {
+        "sinceClickMs": 400
+      }
+    },
+    {
+      "name": "renaming a file",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextField",
+        "editable": true,
+        "selectionLength": 0
+      }
+    }
+  ]
+}

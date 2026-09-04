@@ -1,0 +1,37 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.tinyspeck.slackmacgap",
+    "name": "Slack"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "message composer focused",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 0
+      }
+    },
+    {
+      "name": "dragged across a message in the transcript",
+      "expect": "copy",
+      "expectRule": "R4",
+      "why": "Electron exposes a partial tree; the transcript often reports nothing",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "gestures": {
+        "sinceSelectionMs": 700,
+        "selectionKind": "drag"
+      }
+    }
+  ]
+}

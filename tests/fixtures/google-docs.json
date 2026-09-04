@@ -1,0 +1,48 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.google.Chrome",
+    "name": "Chrome"
+  },
+  "title": "Design notes - Google Docs",
+  "cases": [
+    {
+      "name": "dragged to select in the canvas",
+      "expect": "copy",
+      "expectRule": "R4",
+      "why": "the title rule marks this tab axBlind, so ax.ok is false by construction",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "gestures": {
+        "sinceSelectionMs": 800,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "typed a moment ago",
+      "expect": "paste",
+      "expectRule": "R6",
+      "why": "",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "gestures": {
+        "sinceTypingMs": 400
+      }
+    },
+    {
+      "name": "no signal at all",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      }
+    }
+  ]
+}

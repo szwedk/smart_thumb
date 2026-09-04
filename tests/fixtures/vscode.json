@@ -1,0 +1,52 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.microsoft.VSCode",
+    "name": "VS Code"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "selection in the editor",
+      "expect": "copy",
+      "expectRule": "R3",
+      "why": "",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 40
+      },
+      "gestures": {
+        "sinceSelectionMs": 500,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "caret in the editor, nothing selected",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "THE case the probe would ruin: VS Code copies the whole line on an empty selection, so editor.emptySelectionClipboard would silently replace the clipboard instead of pasting",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 0
+      }
+    },
+    {
+      "name": "AX told us nothing and probing is off here",
+      "expect": "paste",
+      "expectRule": "R9",
+      "why": "probeAllowed is false in VS Code, so the ladder falls all the way to the alternating fallback",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "history": {
+        "lastAction": "copy"
+      }
+    }
+  ]
+}

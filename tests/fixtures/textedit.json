@@ -1,0 +1,72 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.apple.TextEdit",
+    "name": "TextEdit"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "text selected with the mouse",
+      "expect": "copy",
+      "expectRule": "R3",
+      "why": "the plainest case: AX reports the selection outright",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 12
+      },
+      "gestures": {
+        "sinceSelectionMs": 300,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "caret in the document, nothing selected",
+      "expect": "paste",
+      "expectRule": "R5",
+      "why": "editable with a zero-length selection is the canonical paste",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 0
+      },
+      "gestures": {
+        "sinceClickMs": 400
+      }
+    },
+    {
+      "name": "clipboard is empty",
+      "expect": "copy",
+      "expectRule": "R1",
+      "why": "R1 outranks everything: there is nothing that could be pasted",
+      "ax": {
+        "ok": true,
+        "role": "AXTextArea",
+        "editable": true,
+        "selectionLength": 0
+      },
+      "clipboard": {
+        "empty": true,
+        "types": []
+      }
+    },
+    {
+      "name": "a password sheet has focus",
+      "expect": "paste",
+      "expectRule": "R2",
+      "why": "never probe and never copy out of a secure field",
+      "ax": {
+        "ok": true,
+        "role": "AXTextField",
+        "subrole": "AXSecureTextField",
+        "secure": true,
+        "editable": true,
+        "selectionLength": 0
+      }
+    }
+  ]
+}

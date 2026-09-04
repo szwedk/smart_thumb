@@ -1,0 +1,38 @@
+{
+  "_synthetic": true,
+  "_note": "Hand-authored from the documented behaviour of this app. Replace with a real capture: focus the app, then run tools/inspect_focus.sh --fixture <name> --case <case>.",
+  "app": {
+    "bundleID": "com.apple.Terminal",
+    "name": "Terminal"
+  },
+  "title": null,
+  "cases": [
+    {
+      "name": "dragged across some output",
+      "expect": "copy",
+      "expectRule": "R4",
+      "why": "Terminal exposes almost nothing through AX; the gesture is all we have",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "gestures": {
+        "sinceSelectionMs": 600,
+        "selectionKind": "drag"
+      }
+    },
+    {
+      "name": "nothing selected, you just clicked",
+      "expect": "probe",
+      "expectRule": "R8",
+      "why": "",
+      "ax": {
+        "ok": false,
+        "unknown": true
+      },
+      "gestures": {
+        "sinceClickMs": 200
+      }
+    }
+  ]
+}
